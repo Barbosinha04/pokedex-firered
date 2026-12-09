@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex dos 151 Pokémon de Kanto (FireRed/LeafGreen) com dados em tempo real da PokéAPI.">
+    <title>Pokédex Kanto · FireRed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-title">
+                <span class="ball" aria-hidden="true"></span>
+                <div>
+                    <h1>Pokédex Kanto</h1>
+                    <p>Os 151 Pokémon de <strong>FireRed &amp; LeafGreen</strong>, direto da PokéAPI</p>
+                </div>
+            </div>
+
+            <label class="search">
+                <span class="sr-only">Buscar Pokémon</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+                <input id="search" type="search" placeholder="Buscar por nome ou número..." autocomplete="off">
+            </label>
+        </div>
+    </header>
+
+    <main class="content">
+        <!-- Legenda + filtro: cada tipo com sua cor -->
+        <section class="legend" aria-label="Filtrar por tipo">
+            <div class="legend-head">
+                <h2>Tipos</h2>
+                <div class="gender-legend" aria-label="Legenda de gênero">
+                    <span class="gender male">♂ Macho</span>
+                    <span class="gender female">♀ Fêmea</span>
+                    <span class="gender none">∅ Sem gênero</span>
+                </div>
+            </div>
+            <div id="typeFilters" class="type-filters"></div>
+        </section>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <ol id="pokemonList" class="pokemons"></ol>
+
+        <div class="pagination">
+            <button id="loadMoreButton" class="load-more" type="button">Carregar mais</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Dados e imagens: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.
+        Projeto de estudo, sem fins comerciais. Pokémon e seus nomes são marcas da Nintendo, Game Freak e Creatures.
+    </footer>
+
+    <!-- Detalhes do Pokémon -->
+    <dialog id="details" class="details" aria-labelledby="detailsName">
+        <div id="detailsContent"></div>
+    </dialog>
+
+    <!-- ordem importa: modelo -> api -> tela -->
+    <script src="js/pokemon-model.js"></script>
+    <script src="js/poke-api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
